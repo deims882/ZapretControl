@@ -1,8 +1,6 @@
-# Zapret Control 1.6.3 (macOS) / 1.4.3 (Windows)
-
 **Открытая оболочка для Zapret: подключение, обновление и выбор стратегий DPI-обхода в один клик.** Исходный код, macOS-payload, тесты и скрипты сборки опубликованы в репозитории под лицензией MIT.
 
-![Главное окно Zapret Control](https://raw.githubusercontent.com/deims882/ZapretControl/main/docs/screenshot-main.png)
+![Главное окно Zapret Control](https://github.com/deims882/ZapretControl/blob/main/docs/screenshot-main.png?raw=true)
 
 ## Что нового
 
