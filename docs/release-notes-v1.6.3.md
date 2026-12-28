@@ -1,4 +1,6 @@
-**Открытая оболочка для Zapret: подключение, обновление и выбор стратегий DPI-обхода в один клик.** Исходный код, macOS-payload, тесты и скрипты сборки опубликованы в репозитории под лицензией MIT.
+**Открытая оболочка для Zapret на macOS, Windows и Linux: подключение, обновление и выбор стратегий DPI-обхода в один клик.** Исходный код, macOS-payload, тесты и скрипты сборки опубликованы в репозитории под лицензией MIT.
+
+Linux-версия уже есть и работает, но пока не дошла до финальной версии: готовых сборок для неё нет, запуск — из исходников.
 
 ![Главное окно Zapret Control](https://github.com/deims882/ZapretControl/blob/main/docs/screenshot-main.png?raw=true)
 
@@ -9,7 +11,8 @@
   - Windows: `general (FAKE TLS AUTO ALT3).bat` с откатом на `general.bat`, если такого файла нет в релизе.
 - **macOS 1.6.3** — встроенный payload ZapretMac обновлён до **1.1.4** (`utunws`, набор стратегий, скрипты установки и `zapret-control-ctl`). Исправлена работа YouTube в Safari, добавлена обработка `ENOTFOUND` в диагностике.
 - **Windows 1.4.3** — движок Flowseal `zapret-discord-youtube` **2.0.0**, ALT3 по умолчанию для чистых профилей и fallback на `general.bat`.
-- **Открытый исходный код** — в репозитории появились исходники приложения, README, лицензия MIT, тесты и скрипты сборки.
+- **Linux** — версия есть и работает, но пока не дошла до финальной версии: бэкенд управляет системной службой `zapret.service` и конфигурацией `/opt/zapret/config`, умеет обновлять `zapret-git`. Готовых сборок пока нет — запуск из исходников (`npm start`), выбор стратегий и вкладка «Через Zapret» в Linux-версии пока недоступны.
+- **Открытый исходный код** — в репозитории появились исходники приложения (включая Linux-бэкенд), README, лицензия MIT, тесты и скрипты сборки.
 
 ## Скачать
 
@@ -19,6 +22,8 @@
 | macOS 12+, Apple Silicon | 1.6.3 | [`Zapret-Control-1.6.3-install.command`](https://github.com/deims882/ZapretControl/releases/download/v1.6.3/Zapret-Control-1.6.3-install.command) | 1 КБ |
 | Windows 10/11 x64 | 1.4.3 | [`Zapret-Control-1.4.3-setup.exe`](https://github.com/deims882/ZapretControl/releases/download/v1.6.3/Zapret-Control-1.4.3-setup.exe) | 92 МБ |
 | Windows 10/11 x64 | 1.4.3 | [`Zapret-Control-1.4.3-win-x64.zip`](https://github.com/deims882/ZapretControl/releases/download/v1.6.3/Zapret-Control-1.4.3-win-x64.zip) | 131 МБ |
+
+> **Linux:** версия есть и работает, но пока не дошла до финальной версии. Готовых сборок для Linux нет — запуск из исходников и требования описаны в [README](https://github.com/deims882/ZapretControl#linux).
 
 ### macOS
 
@@ -55,6 +60,7 @@ ef69dc38e65459fce81f0865f0c9b24f2f0ac753d2b72ef89aba21431d93f5c6  Zapret-Control
 
 - [Репозиторий Zapret Control](https://github.com/deims882/ZapretControl)
 - [README: возможности, архитектура и сборка](https://github.com/deims882/ZapretControl/blob/main/README.md)
+- [Linux-версия: запуск из исходников](https://github.com/deims882/ZapretControl#linux)
 - [Лицензия MIT](https://github.com/deims882/ZapretControl/blob/main/LICENSE)
 - [Третьи стороны и их лицензии](https://github.com/deims882/ZapretControl/blob/main/THIRD_PARTY_NOTICES.md)
 
