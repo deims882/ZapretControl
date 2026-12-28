@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Zapret Control</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app" id="app" data-mode="off" data-running="false" data-phase="idle">
+      <header class="titlebar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round">
+              <path d="M12 3.5v8.2" />
+              <path d="M6.5 6.8a7.8 7.8 0 1 0 11 0" />
+            </svg>
+          </div>
+          <div class="brand-name">ZAPRET <span>CONTROL</span></div>
+          <div class="brand-tag">DPI BYPASS</div>
+        </div>
+        <nav class="tabs" role="tablist" aria-label="Разделы приложения">
+          <button
+            class="tab is-active"
+            id="tabControl"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            aria-controls="controlView"
+            data-tab="control"
+          >
+            Управление
+          </button>
+          <button
+            class="tab"
+            id="tabTraffic"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="trafficView"
+            data-tab="traffic"
+            tabindex="-1"
+          >
+            Через Zapret
+            <span class="tab-count" id="tabTrafficCount" hidden>0</span>
+          </button>
+          <button
+            class="tab"
+            id="tabHotkeys"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="hotkeysView"
+            data-tab="hotkeys"
+            tabindex="-1"
+          >
+            Горячие клавиши
+            <span class="tab-dot" id="tabHotkeysDot" aria-hidden="true"></span>
+          </button>
+        </nav>
+        <div class="window-controls">
+          <button class="win-btn" id="btnMinimize" type="button" aria-label="Свернуть">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M5 12h14" />
+            </svg>
+          </button>
+          <button class="win-btn win-btn-close" id="btnClose" type="button" aria-label="Закрыть">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="m6 6 12 12M18 6 6 18" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="content" id="controlView" role="tabpanel" aria-labelledby="tabControl">
+        <section class="hero" id="hero">
+          <div class="status-line">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="statusKicker">ОБХОД ВЫКЛЮЧЕН</span>
+            <span class="status-sep" aria-hidden="true"></span>
+            <span id="statusPlatform" class="status-platform">WINDOWS</span>
+            <button
+              class="hotkey-hint is-off"
+              id="hotkeyHint"
+              type="button"
+              title="Горячие клавиши выключены — открыть вкладку"
+              aria-label="Горячие клавиши выключены. Открыть настройки"
+            >
+              Горячие клавиши выкл
+            </button>
+          </div>
+
+          <h1 class="headline" id="headline" aria-live="polite">
+            <span class="headline-line" id="headlineA">Обход</span>
+            <span class="headline-line" id="headlineB">выключен.</span>
+          </h1>
+
+          <p class="description" id="description">
+            YouTube, Discord и другие сервисы снова откроются. Один клик — и Zapret заработает в фоне.
+          </p>
+
+          <div class="feature-tags" aria-hidden="true">
+            <span>YouTube</span>
+            <span>Discord</span>
+            <span>без VPN</span>
+            <span>в фоне</span>
+          </div>
+
+          <div class="hero-spacer"></div>
+
+          <div class="notice" id="notice" role="status" aria-live="polite" hidden>
+            <span class="notice-icon" id="noticeIcon" aria-hidden="true">i</span>
+            <span class="notice-text" id="noticeText"></span>
+            <button class="notice-close" id="noticeClose" type="button" aria-label="Скрыть уведомление">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                <path d="m7 7 10 10M17 7 7 17" />
+              </svg>
+            </button>
+          </div>
+
+          <button class="btn-primary" id="btnToggle" type="button">
+            <span class="primary-icon" id="primaryIcon" aria-hidden="true"></span>
+            <span class="primary-label" id="primaryLabel">Подключить</span>
+            <span class="primary-tail" id="primaryTail" aria-hidden="true"></span>
+          </button>
+
+          <div class="secondary-row">
+            <button class="btn-secondary btn-update" id="btnUpdate" type="button">
+              <span class="secondary-icon" id="updateIcon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 11a8 8 0 0 0-14.7-3.2" />
+                  <path d="M4.2 4.2v4.2H8.4" />
+                  <path d="M4 13a8 8 0 0 0 14.7 3.2" />
+                  <path d="M19.8 19.8v-4.2h-4.2" />
+                </svg>
+              </span>
+              <span class="secondary-text">
+                <span class="secondary-kicker" id="updateKicker">ZAPRET</span>
+                <span class="secondary-label" id="updateLabel">Обновить Zapret</span>
+              </span>
+              <span class="badge" id="updateBadge" hidden>2.0.0</span>
+            </button>
+
+            <button
+              class="btn-secondary btn-strategy"
+              id="btnStrategy"
+              type="button"
+              aria-haspopup="listbox"
+              aria-expanded="false"
+              aria-controls="strategyPopover"
+            >
+              <span class="secondary-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="6" cy="6" r="2.2" />
+                  <circle cx="18" cy="18" r="2.2" />
+                  <path d="M8.2 6H14a3 3 0 0 1 0 6h-4a3 3 0 0 0 0 6h5.8" />
+                </svg>
+              </span>
+              <span class="secondary-text">
+                <span class="secondary-kicker">СТРАТЕГИЯ</span>
+                <span class="secondary-label" id="strategyLabelBtn">Базовая</span>
+              </span>
+              <span class="chevron" id="strategyChevron" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </span>
+            </button>
+          </div>
+
+          <div class="strategy-popover" id="strategyPopover" hidden role="listbox" aria-label="Стратегии Zapret">
+            <div class="popover-head">
+              <span class="popover-title">Стратегия Zapret</span>
+              <span class="popover-hint">Не работает? Попробуйте ALT-вариант</span>
+            </div>
+            <div class="strategy-list" id="strategyList"></div>
+          </div>
+        </section>
+
+        <aside class="side">
+          <div class="side-glow" aria-hidden="true"></div>
+          <div class="side-dots" aria-hidden="true"></div>
+
+          <div class="side-top">
+            <span class="side-label">ПРОФИЛЬ</span>
+            <span class="chip" id="platformChip">WINDOWS</span>
+          </div>
+
+          <div class="orbit" id="orbit">
+            <div class="orbit-ring"></div>
+            <div class="orbit-dashed"></div>
+            <div class="orbit-runner"><span class="orbit-dot"></span></div>
+            <div class="orbit-core" id="orbitCore">
+              <span id="orbitIcon" aria-hidden="true"></span>
+            </div>
+          </div>
+
+          <div class="side-strategy">
+            <div class="side-kicker">АКТИВНАЯ СТРАТЕГИЯ</div>
+            <div class="side-strategy-label" id="sideStrategyLabel">Базовая</div>
+            <div class="side-strategy-file" id="sideStrategyFile">general.bat</div>
+          </div>
+
+          <div class="side-divider"></div>
+
+          <dl class="info-rows">
+            <div class="info-row">
+              <dt>Состояние</dt>
+              <dd id="rowState"><i class="mini-dot" aria-hidden="true"></i><span id="rowStateText">Выключено</span></dd>
+            </div>
+            <div class="info-row">
+              <dt>Версия Zapret</dt>
+              <dd id="rowVersion">Не установлен</dd>
+            </div>
+            <div class="info-row">
+              <dt>Обновление</dt>
+              <dd id="rowUpdate">—</dd>
+            </div>
+          </dl>
+
+          <button class="side-diagnose" id="btnDiagnose" type="button" title="Проверить доступность YouTube и Discord">
+            <span class="side-diagnose-icon" id="diagIcon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3.5 12h3.2l2-5.4 3.4 10.8 2.6-7.1 1.6 2.9h4.2" />
+              </svg>
+            </span>
+            <span class="side-diagnose-text">
+              <span class="side-diagnose-label">Проверить соединение</span>
+              <span class="side-diagnose-sub" id="diagSub">YouTube · Discord</span>
+            </span>
+            <span class="side-diagnose-tail" id="diagTail" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 17 17 7" />
+                <path d="M8 7h9v9" />
+              </svg>
+            </span>
+          </button>
+
+          <div class="side-spacer"></div>
+
+          <button class="log-card" id="logOpen" type="button" aria-label="Открыть журнал">
+            <div class="log-head">
+              <span>ЖУРНАЛ</span>
+              <span class="log-more">
+                все записи
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 17 17 7" />
+                  <path d="M8 7h9v9" />
+                </svg>
+              </span>
+            </div>
+            <div class="log-preview" id="logPreview">
+              <div class="log-line">› ожидание запуска…</div>
+            </div>
+          </button>
+
+          <div class="side-foot">
+            <button class="link-btn" id="linkRepo" type="button" title="Открыть страницу Zapret на GitHub">
+              Flowseal/zapret-discord-youtube
+            </button>
+            <span class="app-version" id="appVersion">v1.4.0</span>
+          </div>
+        </aside>
+      </main>
+
+      <main class="content traffic-tab" id="trafficView" role="tabpanel" aria-labelledby="tabTraffic" hidden>
+        <section class="hero traffic-hero">
+          <div class="status-line">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="trafficKicker">ЧЕРЕЗ ZAPRET</span>
+            <span class="status-sep" aria-hidden="true"></span>
+            <span class="status-platform" id="trafficModeLabel">WINDOWS</span>
+          </div>
+
+          <h1 class="headline traffic-headline">
+            <span class="headline-line">Свои сайты</span>
+            <span class="headline-line">и приложения.</span>
+          </h1>
+
+          <p class="description traffic-lead">
+            Отметьте приложения и сайты, которые должны идти через Zapret. Домены добавляются к обычным спискам обхода.
+          </p>
+
+          <div class="traffic-banner" id="trafficUnsupported" hidden>
+            Выбор приложений и сайтов недоступен в Linux-версии. Так вкладка выглядит в Windows и macOS.
+          </div>
+
+          <div class="traffic-card">
+            <div class="traffic-head">
+              <div class="segmented" role="tablist" aria-label="Что добавить">
+                <button
+                  class="seg-btn is-active"
+                  id="trafficKindApp"
+                  type="button"
+                  role="tab"
+                  aria-selected="true"
+                  data-kind="app"
+                >
+                  Приложения
+                </button>
+                <button
+                  class="seg-btn"
+                  id="trafficKindSite"
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  data-kind="site"
+                >
+                  Сайты
+                </button>
+              </div>
+              <button class="btn-ghost btn-sm traffic-pick" id="btnPickExe" type="button">
+                Выбрать .exe…
+              </button>
+            </div>
+
+            <div class="traffic-pane" id="trafficPaneApp">
+              <div class="traffic-grid" id="trafficAppList"></div>
+            </div>
+
+            <div class="traffic-pane" id="trafficPaneSite" hidden>
+              <div class="traffic-grid" id="trafficSiteList"></div>
+              <form class="traffic-add-site" id="trafficSiteForm" novalidate>
+                <input
+                  class="traffic-input"
+                  id="trafficSiteInput"
+                  type="text"
+                  inputmode="url"
+                  autocomplete="off"
+                  spellcheck="false"
+                  placeholder="Свой домен: example.com"
+                  aria-label="Свой домен"
+                />
+                <button class="btn-solid btn-sm" id="btnAddSite" type="submit">Добавить</button>
+              </form>
+            </div>
+
+            <p class="traffic-error" id="trafficError" role="alert" hidden></p>
+
+            <div class="traffic-selected">
+              <div class="traffic-selected-head">
+                <span>ВЫБРАНО</span>
+                <span id="trafficSelectedCount">0</span>
+              </div>
+              <div class="traffic-selected-list" id="trafficSelectedList"></div>
+            </div>
+          </div>
+        </section>
+
+        <aside class="side traffic-side" id="trafficSide">
+          <div class="side-glow" aria-hidden="true"></div>
+          <div class="side-dots" aria-hidden="true"></div>
+
+          <div class="side-top">
+            <span class="side-label">СПИСОК ОБХОДА</span>
+            <span class="chip" id="trafficChip">WINDOWS</span>
+          </div>
+
+          <div class="orbit traffic-orbit" id="trafficOrbit">
+            <div class="orbit-ring"></div>
+            <div class="orbit-dashed"></div>
+            <div class="orbit-runner"><span class="orbit-dot"></span></div>
+            <div class="orbit-core" id="trafficOrbitCore">
+              <span class="traffic-big-count" id="trafficBigCount">0</span>
+            </div>
+          </div>
+
+          <div class="side-strategy">
+            <div class="side-kicker">АКТИВНО В ОБХОДЕ</div>
+            <div class="side-strategy-label" id="trafficSideTitle">Пока пусто</div>
+            <div class="side-strategy-file" id="trafficSideSub">lists/list-general-user.txt</div>
+          </div>
+
+          <div class="side-divider"></div>
+
+          <dl class="info-rows">
+            <div class="info-row">
+              <dt>Приложений</dt>
+              <dd id="rowTrafficApps">0</dd>
+            </div>
+            <div class="info-row">
+              <dt>Сайтов</dt>
+              <dd id="rowTrafficSites">0</dd>
+            </div>
+            <div class="info-row">
+              <dt>Доменов</dt>
+              <dd id="rowTrafficDomains">0</dd>
+            </div>
+            <div class="info-row">
+              <dt>Статус</dt>
+              <dd id="rowTrafficState">Сохранено</dd>
+            </div>
+          </dl>
+
+          <div class="side-spacer"></div>
+
+          <div class="side-note">
+            <div class="log-head">
+              <span>КАК ЭТО РАБОТАЕТ</span>
+            </div>
+            <div class="side-note-text" id="trafficSideNote">
+              Домены выбранных сервисов пишутся в lists/list-general-user.txt отдельным блоком. Ваши строки в файле сохраняются, изменения применяются при следующем запуске Zapret.
+            </div>
+          </div>
+        </aside>
+      </main>
+
+      <main class="content hotkey-tab" id="hotkeysView" role="tabpanel" aria-labelledby="tabHotkeys" hidden>
+        <section class="hero hotkey-hero">
+          <div class="status-line">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="hotkeyKicker">ГОРЯЧАЯ КЛАВИША ВЫКЛЮЧЕНА</span>
+            <span class="status-sep" aria-hidden="true"></span>
+            <span class="status-platform" id="hotkeyModeLabel">ВЫКЛ</span>
+          </div>
+
+          <h1 class="headline hotkey-headline">
+            <span class="headline-line">Горячая</span>
+            <span class="headline-line">клавиша.</span>
+          </h1>
+
+          <p class="description hotkey-lead">
+            Управляйте подключением Zapret с клавиатуры, даже когда окно свёрнуто. По умолчанию выключено.
+          </p>
+
+          <div class="hotkey-card">
+            <div class="hotkey-toggle-row">
+              <div class="hotkey-toggle-text">
+                <div class="hotkey-toggle-title">Использовать горячую клавишу</div>
+                <div class="hotkey-toggle-sub" id="hotkeyToggleSub">Выключено — сочетание не срабатывает</div>
+              </div>
+              <button
+                class="switch"
+                id="btnHotkeyToggle"
+                type="button"
+                role="switch"
+                aria-checked="false"
+                aria-label="Включить горячую клавишу"
+              >
+                <span class="switch-knob" aria-hidden="true"></span>
+              </button>
+            </div>
+
+            <div class="hotkey-card-divider"></div>
+
+            <div class="hotkey-combo-head">
+              <span class="hotkey-combo-label">СОЧЕТАНИЕ</span>
+              <span class="hotkey-combo-status" id="hotkeyStatus">Выключено</span>
+            </div>
+
+            <div class="hotkey-combo-row">
+              <div class="hotkey-current" id="hotkeyCurrent" aria-live="polite">
+                <kbd>Ctrl</kbd><span class="plus">+</span><kbd>Alt</kbd><span class="plus">+</span><kbd>Z</kbd>
+              </div>
+              <div class="hotkey-combo-actions">
+                <button class="btn-ghost btn-sm" id="btnHotkeyReset" type="button">Сбросить</button>
+                <button class="btn-ghost btn-sm" id="btnHotkeyEdit" type="button">Изменить</button>
+              </div>
+            </div>
+
+            <p class="hotkey-desc" id="hotkeyDesc">
+              Сочетание сохранено, но не работает, пока переключатель выключен.
+            </p>
+            <p class="hotkey-error" id="hotkeyError" hidden></p>
+          </div>
+        </section>
+
+        <aside class="side hotkey-side" id="hotkeySide">
+          <div class="side-glow" aria-hidden="true"></div>
+          <div class="side-dots" aria-hidden="true"></div>
+
+          <div class="side-top">
+            <span class="side-label">ГОРЯЧИЕ КЛАВИШИ</span>
+            <span class="chip" id="hotkeyChip">ВЫКЛ</span>
+          </div>
+
+          <div class="orbit hotkey-orbit" id="hotkeyOrbit">
+            <div class="orbit-ring"></div>
+            <div class="orbit-dashed"></div>
+            <div class="orbit-runner"><span class="orbit-dot"></span></div>
+            <div class="orbit-core" id="hotkeyOrbitCore">
+              <span class="hotkey-big-key" id="hotkeyBigKey">Z</span>
+            </div>
+          </div>
+
+          <div class="side-strategy">
+            <div class="side-kicker">СТАТУС</div>
+            <div class="side-strategy-label" id="hotkeySideTitle">Выключена</div>
+            <div class="side-strategy-file" id="hotkeySideSub">Включите переключатель слева</div>
+          </div>
+
+          <div class="side-divider"></div>
+
+          <dl class="info-rows">
+            <div class="info-row">
+              <dt>Сочетание</dt>
+              <dd id="rowHotkeyCombo">Ctrl + Alt + Z</dd>
+            </div>
+            <div class="info-row">
+              <dt>Режим</dt>
+              <dd id="rowHotkeyMode">Выключена</dd>
+            </div>
+            <div class="info-row">
+              <dt>По умолчанию</dt>
+              <dd id="rowHotkeyDefault">Ctrl + Alt + Z</dd>
+            </div>
+          </dl>
+
+          <div class="side-spacer"></div>
+
+          <div class="side-note">
+            <div class="log-head">
+              <span>ПОДСКАЗКА</span>
+            </div>
+            <div class="side-note-text" id="hotkeySideNote">
+              Ctrl (Cmd на macOS) + буква, цифра, F1–F24, стрелка или служебная клавиша. Пока идёт установка или обновление, сочетание не срабатывает.
+            </div>
+          </div>
+        </aside>
+      </main>
+    </div>
+
+    <div class="modal-backdrop" id="logModal" hidden>
+      <section class="modal" role="dialog" aria-modal="true" aria-labelledby="logTitle">
+        <header class="modal-head">
+          <div class="modal-title-wrap">
+            <span class="modal-kicker">ZAPRET CONTROL</span>
+            <h2 class="modal-title" id="logTitle">Журнал работы</h2>
+          </div>
+          <button class="modal-close" id="btnCloseLogIcon" type="button" aria-label="Закрыть журнал">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="m6 6 12 12M18 6 6 18" />
+            </svg>
+          </button>
+        </header>
+        <div class="modal-body" id="logFull" tabindex="0"></div>
+        <footer class="modal-foot">
+          <span class="modal-hint" id="logCount">0 записей</span>
+          <div class="modal-actions">
+            <button class="btn-ghost" id="btnCopyLog" type="button">Скопировать</button>
+            <button class="btn-solid" id="btnCloseLog" type="button">Закрыть</button>
+          </div>
+        </footer>
+      </section>
+    </div>
+
+    <div class="modal-backdrop" id="diagModal" hidden>
+      <section class="modal modal--diag" role="dialog" aria-modal="true" aria-labelledby="diagTitle">
+        <header class="modal-head">
+          <div class="modal-title-wrap">
+            <span class="modal-kicker">ZAPRET CONTROL</span>
+            <h2 class="modal-title" id="diagTitle">Диагностика соединения</h2>
+          </div>
+          <button class="modal-close" id="btnCloseDiagIcon" type="button" aria-label="Закрыть диагностику">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <path d="m6 6 12 12M18 6 6 18" />
+            </svg>
+          </button>
+        </header>
+        <div class="modal-body diag-body" id="diagBody" tabindex="0"></div>
+        <footer class="modal-foot">
+          <span class="modal-hint" id="diagHint">Проверяем доступность сервисов…</span>
+          <div class="modal-actions">
+            <button class="btn-ghost" id="btnRerunDiag" type="button">Повторить</button>
+            <button class="btn-solid" id="btnCloseDiag" type="button">Закрыть</button>
+          </div>
+        </footer>
+      </section>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

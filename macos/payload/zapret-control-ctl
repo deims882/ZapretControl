@@ -1,0 +1,27 @@
+#!/bin/sh
+# Root-owned helper installed by Zapret Control (via install-ctl.sh).
+# It only accepts the three fixed actions below and never runs user-supplied commands.
+set -u
+
+BASE='/Library/Application Support/ZapretMac'
+
+case "${1:-}" in
+    start|restart)
+        if [ ! -f "$BASE/restart.sh" ]; then
+            echo 'ZapretMac is not installed' >&2
+            exit 1
+        fi
+        exec /bin/sh "$BASE/restart.sh"
+        ;;
+    stop)
+        if [ ! -f "$BASE/stop.sh" ]; then
+            echo 'ZapretMac is not installed' >&2
+            exit 1
+        fi
+        exec /bin/sh "$BASE/stop.sh"
+        ;;
+    *)
+        echo "usage: $0 start|stop|restart" >&2
+        exit 2
+        ;;
+esac

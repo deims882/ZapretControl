@@ -1,0 +1,27 @@
+{
+  "name": "zapret-control",
+  "productName": "Zapret Control",
+  "version": "1.6.3",
+  "description": "Открытая оболочка для Zapret: подключение, обновление и выбор стратегий DPI-обхода в один клик.",
+  "main": "app/main.js",
+  "author": "Zapret Control contributors",
+  "license": "MIT",
+  "private": true,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test",
+    "check": "node --check app/main.js && node --check app/preload.js && node --check app/hotkey.js && node --check app/traffic.js && node --check app/backend/base.js && node --check app/backend/index.js && node --check app/backend/linux.js && node --check app/backend/macos.js && node --check app/backend/util.js && node --check app/backend/windows.js && node --check app/renderer/app.js",
+    "package:mac": "node scripts/build.mjs darwin arm64",
+    "package:win": "node scripts/build.mjs win32 x64"
+  },
+  "dependencies": {
+    "adm-zip": "^0.5.16"
+  },
+  "devDependencies": {
+    "@electron/packager": "^18.3.6",
+    "electron": "38.8.6"
+  }
+}
